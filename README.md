@@ -34,3 +34,4 @@ Set `ENABLE_VERTEX_AI=true`, `GOOGLE_CLOUD_PROJECT`, and authenticate with `gclo
 ## Known limitations
 
 GitHub.com and explicitly allowed GitHub Enterprise hosts are supported, up to 100 changed files per PR. PR review scans added lines only; local review accepts one JavaScript, TypeScript, Java, Python, or JSON file up to 200 KB. Removed, unsupported, oversized, and patch-unavailable PR files are skipped. Findings are deterministic pattern checks, not a comprehensive security clearance. Real merge-conflict detection, GitLab/Azure DevOps, persisted decisions, and authenticated multi-user access are future work.
+# testProject_codeReview
