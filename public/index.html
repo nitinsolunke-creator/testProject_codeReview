@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>CodeGuard AI - Real PR Review</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3l7 3v5c0 4.7-2.8 8.2-7 10-4.2-1.8-7-5.3-7-10V6l7-3z"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <path
+                d="M9 12l2 2 4-4"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>CodeGuard AI</span>
+        </div>
+        <span class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Read-only review
+        </span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">Pull request analysis</p>
+        <h1>Review code with confidence.</h1>
+        <p class="subtitle">
+          Inspect actual GitHub pull requests for security and quality issues.
+          Developers decide what to change.
+        </p>
+      </section>
+
+      <section class="panel load-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">1 · Load</p>
+            <h2>Pull request</h2>
+          </div>
+          <span class="github-label">GitHub</span>
+        </div>
+
+        <label for="url">GitHub PR URL</label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.1 1.1M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1.1-1.1"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              id="url"
+              type="url"
+              placeholder="https://github.com/owner/repo/pull/123"
+              autocomplete="off"
+            />
+          </div>
+          <button id="load" type="button">
+            <span>Load &amp; Review PR</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12h14M14 7l5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="vertex" />
+          <span class="check-copy">
+            <strong>Add Vertex AI review</strong>
+            <small>Cloud analysis sends changed code to Google Cloud.</small>
+          </span>
+        </label>
+        <div class="or-divider"><span>or review a local file</span></div>
+        <div class="local-file-row">
+          <label class="file-input">
+            <input id="file" type="file" accept=".js,.ts,.java,.py,.json" />
+            <span id="file-name">Choose a source file</span>
+          </label>
+          <button id="review-file" type="button">
+            <span>Review local file</span>
+          </button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">2 · Analyze</p>
+            <h2>Security and quality findings</h2>
+          </div>
+        </div>
+        <p id="summary" class="review-summary">No review run yet.</p>
+        <div id="findings" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="11"
+                cy="11"
+                r="6.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <path
+                d="M16 16l4 4"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <p>Load a pull request to begin analysis.</p>
+        </div>
+
+        <div class="ai-block">
+          <h3>Optional Vertex AI analysis</h3>
+          <pre id="ai">Vertex AI not selected.</pre>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">4 · Clarify</p>
+            <h2>Review assistant</h2>
+          </div>
+        </div>
+        <p class="assistant-help">
+          Ask about a finding or its recommendation. Answers use the current
+          review results and stay local to this page.
+        </p>
+        <div class="assistant-row">
+          <input
+            id="question"
+            type="text"
+            placeholder="How should I fix this finding?"
+            autocomplete="off"
+          />
+          <button id="ask" type="button">Ask</button>
+        </div>
+        <p id="answer" class="assistant-answer" aria-live="polite">
+          Run a review to ask about its findings.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">3 · Inspect</p>
+            <h2>Pull request file differences</h2>
+          </div>
+        </div>
+        <div id="diffs" class="empty-state compact">
+          <p>No pull request loaded.</p>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

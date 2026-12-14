@@ -1,0 +1,10 @@
+checks:
+  secrets: true
+  fixed_wait: true
+  logging: true
+  missing_assertion: true
+quality_gate:
+  fail_on_verified: [critical, high]
+review:
+  auto_apply: false
+  human_approval_required: true
