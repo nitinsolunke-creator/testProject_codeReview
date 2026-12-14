@@ -1,4 +1,5 @@
 const $ = (id) => document.getElementById(id);
+const LOCAL_REVIEW_TIMEOUT_MS = 10_000;
 let currentFindings = [];
 
 function element(tag, text) {
@@ -193,11 +194,14 @@ $("review-file").addEventListener("click", async () => {
 
   $("status").textContent = "Reading and reviewing local file...";
   $("review-file").disabled = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), LOCAL_REVIEW_TIMEOUT_MS);
   try {
     const content = await file.text();
     const r = await fetch("/api/file", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
       body: JSON.stringify({
         name: file.name,
         content,
@@ -208,8 +212,12 @@ $("review-file").addEventListener("click", async () => {
     if (!r.ok) throw Error(data.error || "Unable to review file");
     render(data);
   } catch (e) {
-    $("status").textContent = `Unable to review file: ${e.message}`;
+    $("status").textContent =
+      e.name === "AbortError"
+        ? "Local review timed out after 10 seconds. Please retry."
+        : `Unable to review file: ${e.message}`;
   } finally {
+    clearTimeout(timeout);
     $("review-file").disabled = false;
   }
 });
