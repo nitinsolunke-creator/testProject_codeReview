@@ -102,3 +102,23 @@ test("reviews a local source file", async ({ page }) => {
     "Load it through the approved secret store.",
   );
 });
+
+test("times out a local review after 10 seconds", async ({ page }) => {
+  test.setTimeout(15000);
+  await page.route("**/api/file", () => {});
+  await page.goto("/");
+  await page.locator("#file").setInputFiles({
+    name: "login.spec.ts",
+    mimeType: "text/typescript",
+    buffer: Buffer.from("test('login', async () => {});"),
+  });
+  await page.getByRole("button", { name: "Review local file" }).click();
+
+  await expect(page.locator("#status")).toContainText(
+    "Local review timed out after 10 seconds",
+    { timeout: 12000 },
+  );
+  await expect(
+    page.getByRole("button", { name: "Review local file" }),
+  ).toBeEnabled();
+});
