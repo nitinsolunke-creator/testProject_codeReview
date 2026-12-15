@@ -8,8 +8,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "yaml": "^2.8.0",
-    "@google/genai": "^1.0.0"
+    "@google/genai": "^1.0.0",
+    "typescript": "^5.9.3",
+    "yaml": "^2.8.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0"

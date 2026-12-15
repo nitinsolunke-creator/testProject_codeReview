@@ -1,21 +1,42 @@
-# CodeGuard AI: Actual GitHub PR Reviewer
+# CodeGuard PR Reviewer
 
-## Quick start
+CodeGuard is a local web application for reviewing GitHub pull requests and selected local source files. It reports advisory security, test-quality, maintainability, formatting, and shared-helper findings, with a suggested replacement and explanation where available.
 
-Requires Node.js 22+ (for the Google Gen AI SDK).
+It does not execute the reviewed code, run the target repository's test suite, or modify GitHub pull requests. Suitable local-file suggestions can be applied only after you explicitly select the file and grant the browser permission.
+
+## Requirements
+
+- Node.js 22 or newer
+- npm
+- GitHub CLI (`gh`) only if you want to use its saved login as an authentication fallback
+- Chromium installed through Playwright only to run the browser tests
+
+## Start the application
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
-Open http://127.0.0.1:4173 to review a GitHub pull request or upload a local source file.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The server binds to loopback (`127.0.0.1`), so it is intended for use on the same machine.
 
-Private PRs: set `GITHUB_TOKEN` in the server shell, with **Pull requests: read** permission on the repository. Do not paste tokens into the browser or commit them. Public PRs generally work without a token but are rate-limited.
+If port 4173 is already in use, choose another port:
 
-GitHub Enterprise hosts: set `GITHUB_ENTERPRISE_HOSTS` to a comma-separated list of approved hostnames. `code.devsnc.com` is allowed by default.
+```bash
+PORT=4174 npm start
+```
 
-## Tests
+Then open [http://127.0.0.1:4174](http://127.0.0.1:4174). See the [User Guide](docs/USER_GUIDE.md) for private-repository authentication, local reviews, optional Vertex AI, and configuration.
+
+## What it can review
+
+- A GitHub.com pull request or an explicitly approved GitHub Enterprise pull request.
+- Selected local source files or a selected project folder. Folder selection lets the analyzer compare files for shared helpers and duplicate test logic.
+- Common source and text configuration files, including JavaScript/TypeScript, Java, Python, Go, C/C++, C#, PHP, Ruby, Kotlin, Swift, shell, SQL, JSON, YAML, TOML, XML, HTML, and CSS.
+
+The review combines configurable pattern checks with TypeScript AST analysis for JavaScript/TypeScript. Findings are heuristics to help a human reviewer; they are not a complete security audit or a CI quality gate.
+
+## Testing
 
 ```bash
 npm test
@@ -23,16 +44,13 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-## How actual PR review works
+The end-to-end tests start the app on port 4173 by default. To avoid a port conflict, use an unused port for the test server:
 
-The server calls GitHub's PR metadata and list-files REST endpoints, retrieves unified patches, maps added lines to actual PR line numbers, and runs YAML-enabled deterministic checks. Each finding shows its severity, rule, explanation, source line, suggested replacement, and an accept/reject/skip decision. Local test files are also checked for missing assertions. PR diffs are not flagged for missing assertions because unchanged file context is unavailable. The local review assistant can explain findings from the current run. It is **read-only**; accepting a suggestion only records a UI decision.
+```bash
+PORT=4174 npm run test:e2e
+```
 
-## Optional Vertex AI
+## Documentation
 
-Set `ENABLE_VERTEX_AI=true`, `GOOGLE_CLOUD_PROJECT`, and authenticate with `gcloud auth application-default login`. Check the Vertex AI option before loading the PR. **Cloud mode sends changed source lines to Google Cloud; it is not offline.** Do not enable without approval to share the code.
-
-## Known limitations
-
-GitHub.com and explicitly allowed GitHub Enterprise hosts are supported, up to 100 changed files per PR. PR review scans added lines only; local review accepts one JavaScript, TypeScript, Java, Python, or JSON file up to 200 KB and times out after 10 seconds. Removed, unsupported, oversized, and patch-unavailable PR files are skipped. Findings are deterministic pattern checks, not a comprehensive security clearance. Real merge-conflict detection, GitLab/Azure DevOps, persisted decisions, and authenticated multi-user access are future work.
-
-# testProject_codeReview
+- [User Guide](docs/USER_GUIDE.md): setup, review workflows, authentication, settings, privacy, and limitations.
+- [Architecture](docs/ARCHITECTURE.md): components, data flow, internal endpoints, and analysis behavior.

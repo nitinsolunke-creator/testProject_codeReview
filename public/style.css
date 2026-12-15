@@ -298,7 +298,7 @@ button:disabled {
 
 .local-file-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   gap: 10px;
 }
 
@@ -512,6 +512,13 @@ details pre {
     12px/1.5 "SFMono-Regular",
     Consolas,
     monospace;
+}
+
+.finding-meta a {
+  color: #4566b0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .finding-explanation {
