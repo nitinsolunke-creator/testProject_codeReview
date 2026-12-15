@@ -3,6 +3,29 @@ checks:
   fixed_wait: true
   logging: true
   missing_assertion: true
+  focused_test: true
+  force_click: true
+  networkidle_wait: true
+  legacy_selector_api: true
+  manual_visibility_assertion: true
+  hardcoded_endpoint: true
+  hardcoded_test_config: true
+  insecure_http: true
+  unused_utility_import: true
+  unused_private_helper: true
+  unused_exported_utility: true
+  unused_import: true
+  long_method: true
+  complex_method: true
+  naming_convention: true
+  trailing_whitespace: true
+  inconsistent_indentation: true
+  missing_await: true
+  unstable_locator: true
+  duplicate_test_logic: true
+  shared_method_impact: true
+  existing_commons_reuse: true
+  file_naming_convention: true
 quality_gate:
   fail_on_verified: [critical, high]
 review:

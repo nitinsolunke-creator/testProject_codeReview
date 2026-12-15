@@ -31,7 +31,7 @@
         </div>
         <span class="badge">
           <span class="badge-dot" aria-hidden="true"></span>
-          Read-only review
+          PRs read-only · local edits require approval
         </span>
       </header>
 
@@ -39,8 +39,9 @@
         <p class="eyebrow">Pull request analysis</p>
         <h1>Review code with confidence.</h1>
         <p class="subtitle">
-          Inspect actual GitHub pull requests for security and quality issues.
-          Developers decide what to change.
+          Inspect GitHub pull requests or local source projects for security,
+          quality, and shared-helper issues. Apply suitable suggestions to local
+          files with browser permission; GitHub PRs remain read-only.
         </p>
       </section>
 
@@ -89,19 +90,28 @@
           <input type="checkbox" id="vertex" />
           <span class="check-copy">
             <strong>Add Vertex AI review</strong>
-            <small>Cloud analysis sends changed code to Google Cloud.</small>
+            <small>Cloud analysis sends PR-touched or locally selected files to Google Cloud.</small>
           </span>
         </label>
-        <div class="or-divider"><span>or review a local file</span></div>
+        <div class="or-divider"><span>or review local source files</span></div>
         <div class="local-file-row">
           <label class="file-input">
-            <input id="file" type="file" accept=".js,.ts,.java,.py,.json" />
-            <span id="file-name">Choose a source file</span>
+            <input id="file" type="file" multiple accept=".js,.jsx,.mjs,.cjs,.ts,.tsx,.java,.py,.go,.rs,.c,.h,.cc,.cpp,.hpp,.cs,.php,.rb,.kt,.kts,.swift,.sh,.bash,.zsh,.sql,.json,.yaml,.yml,.toml,.ini,.properties,.xml,.html,.css,.scss,.vue,.svelte" />
+            <span id="file-name">Choose source files</span>
+          </label>
+          <label class="file-input">
+            <input id="folder" type="file" webkitdirectory multiple />
+            <span id="folder-name">Choose project folder</span>
           </label>
           <button id="review-file" type="button">
-            <span>Review local file</span>
+            <span>Review local files</span>
           </button>
         </div>
+        <p class="assistant-help">
+          Select a project folder to check shared utilities and repeated logic across files.
+          Applying a local suggestion opens a file picker and writes only when the selected file exactly matches the reviewed copy.
+          PR suggestions never modify GitHub.
+        </p>
         <p id="status" class="status" role="status"></p>
       </section>
 
